@@ -9,9 +9,17 @@ import { supabase } from './lib/supabaseClient';
 import { Session } from '@supabase/supabase-js';
 import { showSuccess, showError } from './utils/toast';
 
+// Define la interfaz para el perfil del usuario
+interface UserProfile {
+  name: string;
+  user_type: string;
+  position: string;
+  email: string;
+}
+
 function App() {
   const [session, setSession] = useState<Session | null>(null);
-  const [profile, setProfile] = useState<any | null>(null);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
   const [currentPage, setCurrentPage] = useState<string>('dashboard');
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -101,6 +109,11 @@ function App() {
     return <AuthPage onLogin={handleLogin} />;
   }
 
+  // Valores por defecto si el perfil aún no se ha cargado o no existe
+  const userEmail = profile?.email || session.user.email || '';
+  const userName = profile?.name || 'Usuario';
+  const userType = profile?.user_type || 'Interno';
+
   return (
     <div className="app-container">
       <Sidebar
@@ -109,9 +122,9 @@ function App() {
         onLogout={handleLogout}
       />
       <div className="app-content">
-        {currentPage === 'dashboard' && <Dashboard userEmail={profile?.email || session.user.email || ''} userName={profile?.name || 'Usuario'} userType={profile?.user_type || 'Interno'} />}
-        {currentPage === 'documentos' && <Documentos userEmail={profile?.email || session.user.email || ''} userName={profile?.name || 'Usuario'} userType={profile?.user_type || 'Interno'} />}
-        {currentPage === 'calendario' && <Calendario userEmail={profile?.email || session.user.email || ''} userName={profile?.name || 'Usuario'} userType={profile?.user_type || 'Interno'} />}
+        {currentPage === 'dashboard' && <Dashboard userEmail={userEmail} userName={userName} userType={userType} />}
+        {currentPage === 'documentos' && <Documentos userEmail={userEmail} userName={userName} userType={userType} />}
+        {currentPage === 'calendario' && <Calendario userEmail={userEmail} userName={userName} userType={userType} />}
       </div>
     </div>
   );

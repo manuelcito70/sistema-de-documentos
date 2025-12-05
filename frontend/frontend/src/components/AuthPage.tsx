@@ -135,7 +135,11 @@ function AuthPage({ onLogin }: AuthPageProps) {
 
         if (profileError) {
           // Si falla la creación del perfil, intentar eliminar el usuario de auth.users
-          await supabase.auth.admin.deleteUser(authData.user.id);
+          // Nota: Esto requiere privilegios de administrador para el cliente de Supabase,
+          // lo cual no es seguro en el frontend. En un entorno real, esto se manejaría
+          // con una función de Edge o un webhook de Supabase.
+          // Por ahora, solo lanzamos el error.
+          console.warn('Error creating profile, user might need to be manually deleted from auth.users if profile creation failed:', profileError.message);
           throw profileError;
         }
       }
