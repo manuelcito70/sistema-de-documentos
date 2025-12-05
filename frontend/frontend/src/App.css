@@ -1,0 +1,65 @@
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+.app-content {
+  flex: 1;
+  margin-left: 250px;
+  min-height: 100vh;
+  width: calc(100% - 250px);
+}
+
+/* ===== ESTILOS COMPARTIDOS PARA USER INFO ===== */
+.user-info-small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #7c3aed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.user-details-small {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.user-email-small {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.user-type-small {
+  font-size: 11px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .app-content {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+  }
+  
+  .user-details-small {
+    display: none;
+  }
+}
